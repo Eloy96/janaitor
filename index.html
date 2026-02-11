@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purple Arcadia | Architect of Romance</title>
+    
+    <!-- Fuentes Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Raleway:wght@200;400;600;800&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #bf55ec;
+            --primary-glow: rgba(191, 85, 236, 0.5);
+            --secondary: #7e22ce;
+            --gold: #ffd700;
+            --gold-glow: rgba(255, 215, 0, 0.3);
+            --bg-deep: #05000a;
+            --panel-glass: rgba(15, 5, 25, 0.7);
+            --border-light: rgba(191, 85, 236, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: default;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(191, 85, 236, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 90%, rgba(126, 34, 206, 0.1) 0%, transparent 50%),
+                url('https://www.transparenttextures.com/patterns/stardust.png');
+            color: #fff;
+            font-family: 'Raleway', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        .master-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- Animaciones --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 20px var(--primary-glow); }
+            50% { box-shadow: 0 0 40px var(--primary); }
+        }
+
+        /* --- Header / Hero Section --- */
+        .hero-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            border-radius: 40px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            margin-bottom: 80px;
+        }
+
+        .hero-banner {
+            position: absolute;
+            inset: 0;
+            background: url('https://ella.janitorai.com/media-approved/yO0r8XqAkLby_QZ6PIxT9.webp') center 20% / cover;
+            transition: transform 1.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            z-index: 1;
+        }
+
+        .hero-container:hover .hero-banner { transform: scale(1.08); }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--bg-deep) 10%, transparent 60%, rgba(0,0,0,0.5) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            margin-bottom: -60px; /* Cruza el límite del banner para profundidad */
+        }
+
+        .avatar-outer {
+            width: 260px;
+            height: 260px;
+            padding: 8px;
+            background: linear-gradient(45deg, var(--primary), var(--gold));
+            border-radius: 50%;
+            margin: 0 auto;
+            animation: glowPulse 4s infinite ease-in-out;
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: url('https://ella.janitorai.com/avatars/UyQO3wzuoAYsmjoPUOo5Q.webp?width=600') center/cover;
+            border: 4px solid var(--bg-deep);
+        }
+
+        .main-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 900;
+            margin-top: 20px;
+            text-shadow: 0 0 30px var(--primary), 3px 3px 0 #000;
+            letter-spacing: 5px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            letter-spacing: 12px;
+            color: var(--primary);
+            font-weight: 800;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        /* --- Grid Layout --- */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 40px;
+            margin-top: 120px;
+        }
+
+        .glass-card {
+            background: var(--panel-glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--border-light);
+            border-radius: 30px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* --- Sidebar / Resources --- */
+        .sidebar-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .category-title {
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--gold);
+            font-size: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,215,0,0.2);
+            padding-bottom: 15px;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        .link-item {
+            display: block;
+            text-decoration: none;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+
+        .link-item img {
+            width: 100%;
+            display: block;
+            filter: brightness(0.8);
+            transition: 0.5s;
+        }
+
+        .link-item:hover {
+            transform: scale(1.03) translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px var(--primary-glow);
+        }
+
+        .link-item:hover img { filter: brightness(1.1); }
+
+        .creator-stats {
+            margin-top: 20px;
+            border-top: 1px solid rgba(191, 85, 236, 0.1);
+            padding-top: 25px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .stat-row strong { color: var(--primary); font-weight: 800; }
+
+        /* --- Bio Content --- */
+        .main-bio {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .manifesto-box {
+            position: relative;
+            text-align: center;
+        }
+
+        .manifesto-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px; left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cinzel Decorative';
+            font-size: 5rem;
+            color: var(--primary);
+            opacity: 0.2;
+        }
+
+        .manifesto-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-style: italic;
+            line-height: 1.4;
+            color: #fff;
+            margin: 30px 0;
+        }
+
+        .bio-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 20px auto;
+            width: 60%;
+        }
+
+        .lore-description {
+            font-size: 1.15rem;
+            color: #d1d1d1;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* --- Collections --- */
+        .collections-header {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .coll-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .coll-card {
+            background: linear-gradient(135deg, rgba(30,10,50,0.5), rgba(10,5,20,0.8));
+            border: 1px solid var(--border-light);
+            padding: 40px 20px;
+            text-align: center;
+            transition: 0.4s;
+            clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coll-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent, rgba(191, 85, 236, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .coll-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+            background: linear-gradient(135deg, rgba(60,20,100,0.6), rgba(15,5,25,0.9));
+        }
+
+        .coll-card:hover::after { transform: translateX(100%); }
+
+        .coll-card h4 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            padding: 100px 20px 40px;
+            opacity: 0.4;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* --- Media Queries --- */
+        @media (max-width: 1000px) {
+            .dashboard { grid-template-columns: 1fr; }
+            .hero-container { height: 500px; border-radius: 0; }
+            .main-title { font-size: 3.5rem; }
+            .content-grid { margin-top: -50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="master-wrapper">
+        
+        <!-- HEADER / HERO -->
+        <header class="hero-container">
+            <div class="hero-banner"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="avatar-outer">
+                    <div class="avatar-inner"></div>
+                </div>
+                <h1 class="main-title">Purple Arcadia</h1>
+                <p class="tagline">Architect of Romance</p>
+            </div>
+        </header>
+
+        <!-- DASHBOARD GRID -->
+        <div class="dashboard">
+            
+            <!-- SIDEBAR -->
+            <aside class="sidebar-section">
+                <div class="glass-card">
+                    <h3 class="category-title">✦ The Grimoire</h3>
+                    
+                    <a href="https://purplearcadiacs.blogspot.com/" target="_blank" class="link-item">
+                        <img src="https://ella.janitorai.com/media-approved/NWcdiP3-aUyzZSY5S3C71.webp" alt="Blog">
+                    </a>
+                    
+                    <a href="https://www.youtube.com/@PurpleArcadia" target="_blank" class="link-item">
+                        <img src="https://ella.janitorai.com/media-approved/u-xt7LxYpqrNjY9oAeHnl.webp" alt="YouTube">
+                    </a>
+                    
+                    <a href="https://ko-fi.com/kofisupporter45039" target="_blank" class="link-item">
+                        <img src="https://ella.janitorai.com/media-approved/VDr9pBpI4E49vD4I2szDM.webp" alt="Ko-fi">
+                    </a>
+
+                    <div class="creator-stats">
+                        <div class="stat-row"><strong>STARS</strong> <span>Sagittarius ♐</span></div>
+                        <div class="stat-row"><strong>REALM</strong> <span>Mexico 🇲🇽</span></div>
+                        <div class="stat-row"><strong>MIND</strong> <span>ENTP ✨</span></div>
+                        <div class="stat-row"><strong>COMM</strong> <span>Discord/PurpleArcadia</span></div>
+                    </div>
+                </div>
+
+                <div class="glass-card" style="padding: 20px; text-align: center; border-style: dashed;">
+                    <p style="font-size: 0.8rem; color: var(--primary); letter-spacing: 2px;">STATUS</p>
+                    <p style="font-style: italic; margin-top: 5px;">Currently weaving new starlight tales...</p>
+                </div>
+            </aside>
+
+            <!-- BIO CONTENT -->
+            <main class="main-bio">
+                <div class="glass-card">
+                    <div class="manifesto-box">
+                        <p class="manifesto-text">
+                            "Every character is a piece of starlight woven into shadow. I adore love in all its forms, and my bots reflect that devotion."
+                        </p>
+                    </div>
+
+                    <div class="bio-divider"></div>
+
+                    <div class="lore-description">
+                        <p>Mis creaciones se sumergen en un estilo de fantasía romántica profunda. Creo en la belleza estética como el pilar fundamental de cada historia, buscando siempre que cada bot sea una obra visual y emocionalmente cautivadora.</p>
+                        <br>
+                        <p>¿Buscas más profundidad? Los archivos completos de lore, imágenes exclusivas (NSFW incluido) y secretos de cada personaje te esperan en el blog oficial.</p>
+                    </div>
+
+                    <div class="collections-header">
+                        <h3 class="category-title">✦ Featured Collections</h3>
+                        <div class="coll-grid">
+                            <div class="coll-card"><h4>THE LAST WINTER</h4></div>
+                            <div class="coll-card"><h4>KINGS & CROWNS</h4></div>
+                            <div class="coll-card"><h4>ARCANE HEARTS</h4></div>
+                            <div class="coll-card"><h4>GHOSTLY VOWS</h4></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+        </div>
+
+        <footer class="footer">
+            &copy; 2026 Purple Arcadia • Handcrafted with love & beauty
+        </footer>
+
+    </div>
+
+</body>
+</html>
